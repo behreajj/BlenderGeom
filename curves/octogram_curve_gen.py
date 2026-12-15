@@ -28,8 +28,9 @@ class OctogramCurveMaker(bpy.types.Operator):
         items=[
             ("COMPOUND", "Compound", "Compound", 1),
             ("COMPOUND_INVERSE", "Compound Inverse", "Compound inverse", 2),
-            ("ISOGONAL", "Isogonal", "Isogonal", 3),
-            ("ISOTOXAL", "Isotoxal", "Isotoxal", 4)],
+            ("COMPOUND_MIX", "Compound Mix", "Mix of compound and its inverse", 3),
+            ("ISOGONAL", "Isogonal", "Isogonal", 4),
+            ("ISOTOXAL", "Isotoxal", "Isotoxal", 5)],
         name="Type",
         default="COMPOUND",
         description="Type of octogram") # type: ignore
@@ -113,6 +114,7 @@ class OctogramCurveMaker(bpy.types.Operator):
         bz_pts = spline.bezier_points
         bz_pts.add(15)
 
+
         points = []
         if sub_type == "COMPOUND_INVERSE":
             points = [
@@ -131,6 +133,25 @@ class OctogramCurveMaker(bpy.types.Operator):
                 (0.0, -1.0, 0.0), # 12 Bottom center
                 (0.2928932188134524, -0.7071067811865476, 0.0),
                 (0.2928932188134524, -0.2928932188134524, 0.0), # 14 Bottom right
+                (0.7071067811865476, -0.2928932188134524, 0.0),
+            ]
+        elif sub_type == "COMPOUND_MIX":
+            points = [
+                (1.0, 0.0, 0.0), # 0 Center right
+                (0.7071067811865476, 0.2928932188134524, 0.0),
+                (0.7071067811865476, 0.7071067811865476, 0.0), # 2 Top right
+                (0.2928932188134524, 0.7071067811865476, 0.0),
+                (0.0, 1.0, 0.0), # 4 Top center
+                (-0.2928932188134524, 0.7071067811865476, 0.0),
+                (-0.2928932188134524, 0.2928932188134524, 0.0), # 6 Top left
+                (-0.7071067811865476, 0.2928932188134524, 0.0),
+                (-1.0, 0.0, 0.0), # 8 Center left
+                (-0.7071067811865476, -0.2928932188134524, 0.0),
+                (-0.2928932188134524, -0.2928932188134524, 0.0), # 10 Bottom left
+                (-0.2928932188134524, -0.7071067811865476, 0.0),
+                (0.0, -1.0, 0.0), # 12 Bottom center
+                (0.2928932188134524, -0.7071067811865476, 0.0),
+                (0.7071067811865476, -0.7071067811865476, 0.0), # 14 Bottom right
                 (0.7071067811865476, -0.2928932188134524, 0.0),
             ]
         elif sub_type == "ISOGONAL":
